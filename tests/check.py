@@ -108,25 +108,27 @@ def check_pages():
 
 
 def check_privacy():
-    """No personal emails or phone numbers anywhere that gets published."""
-    email = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
-    phone = re.compile(r"(\(\d{3}\)\s*|\b\d{3}[-. ])\d{3}[-. ]\d{4}\b")
-    files = list(SITE.rglob("*")) + [p for p in (ROOT / "content").glob("*.py")] + [ROOT / "README.md"]
-    for f in files:
-        if not f.is_file() or f.suffix in (".woff2", ".png", ".ico"):
-            continue
-        text = f.read_text(encoding="utf-8", errors="ignore")
+    """Contact details are published as on the current site: every email and
+    phone number on the built site must come from content/ (nothing scraped in by accident)."""
+    email = re.compile(r"[\w.+-]+@[\w-]+\.[\w-]+(?:\.[\w-]+)*")
+    phone = re.compile(r"\(?\d{3}\)?[-. ]\d{3}-\d{4}")
+    source = "".join(p.read_text(encoding="utf-8") for p in (ROOT / "content").glob("*.py"))
+    digits = lambda t: re.sub(r"\D", "", t)
+    src_phones = {digits(m.group()) for m in phone.finditer(source)}
+    for f in SITE.rglob("*.html"):
+        text = f.read_text(encoding="utf-8")
         for m in email.finditer(text):
-            if not m.group().rstrip(".").endswith("example.org"):
-                err(f"{f.relative_to(ROOT)}: email address {m.group()[:3]}...")
-        if phone.search(text):
-            err(f"{f.relative_to(ROOT)}: phone number")
+            if m.group() not in source:
+                err(f"{f.relative_to(SITE)}: email {m.group()} is not in content/")
+        for m in phone.finditer(text):
+            if digits(m.group()) not in src_phones:
+                err(f"{f.relative_to(SITE)}: phone {m.group()} is not in content/")
 
 
 def check_style():
     """The owner bans em-dashes in anything written here."""
     for f in list(ROOT.rglob("*")):
-        if ".git" in f.parts or "_site" in f.parts or not f.is_file() or f.suffix in (".woff2", ".png"):
+        if ".git" in f.parts or "_site" in f.parts or not f.is_file() or f.suffix in (".woff2", ".png", ".jpg", ".jpeg"):
             continue
         if "\u2014" in f.read_text(encoding="utf-8", errors="ignore"):
             err(f"{f.relative_to(ROOT)}: contains an em-dash")

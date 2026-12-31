@@ -146,3 +146,9 @@ input:hover,textarea:hover{border-color:var(--navy)}
   .staging{justify-content:flex-start}
   .btn{padding:13px 20px}
 }
+
+/* photos */
+.band-photo{margin:0;border-bottom:1px solid var(--line);background:var(--pale)}
+.band-photo img{display:block;width:100%;height:300px;object-fit:cover}
+@media (max-width:760px){.band-photo img{height:190px}}
+.person{margin:0 0 14px!important}

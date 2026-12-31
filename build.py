@@ -19,6 +19,7 @@ ROOT = Path(__file__).parent
 sys.path.insert(0, str(ROOT / "content"))
 from pages import ADDRESS, DIRECTIONS, EN, EN_NAV, MAP_EMBED  # noqa: E402
 from pages_zh import ZH, ZH_NAV  # noqa: E402
+from contacts import GENERAL, YOUTH  # noqa: E402
 
 REPO = "https://github.com/PursuitOfDataScience/naper"
 OUT = ROOT / "_site"
@@ -35,9 +36,8 @@ STR = {
         "lang": "en", "skip": "Skip to content", "menu": "Menu", "main_nav": "Main menu",
         "church": "The Church in Naperville", "tagline": "Meeting as the church in the city for all the believers",
         "home_label": "Home page", "switch": ("\u4e2d\u6587", "zh/index.html", "zh-Hans"),
-        "f_contact": "Contact", "f_place": "Meeting place", "f_pages": "Pages",
+        "f_contact": "General contact", "f_youth": "Youth service", "f_place": "Church assembly place", "f_pages": "Pages",
         "sunday": "Sundays at 10 AM", "directions": "Get directions",
-        "contact_text": "One shared church email address and phone number will go here. The church decides which.",
         "confirm": "Church to confirm", "top": "Back to top", "copy": "\u00a9 2026 The Church in Naperville",
         "notes": "What changed on this page", "suggest": "Suggest a change", "preview": "Staging preview",
         "preview_text": "Not the official church website.", "see_other": "See {0}", "compare": "Compare both",
@@ -46,13 +46,29 @@ STR = {
         "lang": "zh-Hans", "skip": "跳到正文", "menu": "菜单", "main_nav": "主菜单",
         "church": "瑞珀教会", "tagline": "为着所有信徒，在这城市聚会的教会",
         "home_label": "首页", "switch": ("English", "../index.html", "en"),
-        "f_contact": "联系人", "f_place": "聚会地点", "f_pages": "页面",
+        "f_contact": "联系人", "f_youth": "青少年服侍", "f_place": "聚会地点", "f_pages": "页面",
         "sunday": "星期日上午10点", "directions": "获取路线",
-        "contact_text": "这里将放一个教会共用的电子邮件和电话，由教会决定。",
         "confirm": "请教会确认", "top": "回到顶部", "copy": "© 2026 瑞珀教会",
         "notes": "What changed on this page", "suggest": "Suggest a change", "preview": "Staging preview",
         "preview_text": "Not the official church website.", "see_other": "See {0}", "compare": "Compare both",
     },
+}
+
+# Only photos without recognizable people. Photos of children or members stay out
+# until the church confirms permission (see the "Church to confirm" boxes).
+IMAGES = {
+    "hands-raised": ("Hands raised and joined together in worship", "center 40%"),
+    "hands-clasped": ("Two sets of hands held together", "center 45%"),
+    "wheat-field": ("Golden wheat swaying in a field", "center 60%"),
+    "garden-path": ("A flower-lined garden path in front of a brick and wood building", "center 55%"),
+    "open-bible": ("Clasped hands resting on an open Bible", "center 50%"),
+}
+PAGE_IMAGES = {
+    ("en", "index"): "hands-raised", ("en", "about"): "open-bible", ("en", "meetings"): "wheat-field",
+    ("en", "children"): "hands-clasped", ("en", "youth"): "hands-raised", ("en", "prayer-request"): "hands-clasped",
+    ("en", "location"): "garden-path",
+    ("zh", "index"): "hands-raised", ("zh", "about"): "open-bible", ("zh", "meetings"): "wheat-field",
+    ("zh", "location"): "garden-path",
 }
 
 FORMS = {
@@ -100,9 +116,11 @@ def render_option(env, opt):
             up = "../../" if lang == "zh" else "../"
             root = "../" if lang == "zh" else ""
             other = "b" if opt == "a" else "a"
+            img = PAGE_IMAGES.get((lang, page["key"]))
             html = env.get_template("base.html").render(
+                img=img and {"name": img, "alt": IMAGES[img][0], "pos": IMAGES[img][1]},
                 opt=opt, options=OPTIONS, other=other, lang=lang, s=s, page=page, nav=nav, root=root, up=up,
-                file=file, forms=FORMS, address=ADDRESS, directions=DIRECTIONS, map_embed=MAP_EMBED,
+                file=file, forms=FORMS, general=GENERAL, youth=YOUTH, address=ADDRESS, directions=DIRECTIONS, map_embed=MAP_EMBED,
                 other_href=f"{up}{other}/{file}", suggest=suggest_url(opt, lang, page), repo=REPO,
                 nav_items=[(f"{k}.html", lbl, k == page["key"]) for k, lbl in nav],
             )

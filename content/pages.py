@@ -36,7 +36,7 @@ EN = [
              "verse": REV, "home": True,
              "actions": [("Get directions", DIRECTIONS, "primary"), ("Contact us", "get-connected.html", "secondary")]},
             {"t": "facts", "items": [
-                {"label": "Sundays at 10 AM", "text": "Sunday worship is from 10 AM to noon."},
+                {"label": "Sundays at 10 AM", "text": "Sunday worship is from 10 AM to noon. Please contact Ben Samulak (<a href=\"mailto:ben.samulak@yahoo.com\">ben.samulak@yahoo.com</a>) for details."},
                 {"label": "Corporate worship", "text": "On the first Sunday of each month, both language groups meet together."},
                 {"label": "Where", "text": "8 S 130 Wehrli Road<br>Naperville, IL 60540"},
             ]},
@@ -66,7 +66,7 @@ EN = [
             "The Revelation verse moved here from the header of every page.",
             "“Sundays @ 10 AM” is now “Sundays at 10 AM”, and the address is written one way: 8 S 130 Wehrli Road, Naperville, IL 60540.",
             "The three ministry cards have the same size, the same text position and a link each (the old Children’s card had none).",
-            "Four personal phone numbers and emails are gone from the page. The church decides what replaces them.",
+            "The contact details in the footer and on the pages are the same as on the current site. The review asks the church whether four personal numbers should stay on every page.",
         ],
     },
     {
@@ -116,27 +116,26 @@ EN = [
             {"t": "prose", "h": "Prayer meeting", "id": "prayer", "p": [
                 "Our church prayer meetings are held each Tuesday. The prayer meeting for the first week of the month is our corporate prayer meeting, "
                 "with English and Chinese speaking coming together to pray. The third week’s prayer meeting is church-wide Chinese. "
-                "All prayer meetings are currently held on Zoom."]},
+                "All prayer meetings are currently held on Zoom. Please contact Louis Gau for details."]},
             {"t": "confirm", "text": "What time does the Tuesday prayer meeting start, and can people come in person? (The Chinese page says 8 PM, at church or on Zoom.)"},
             {"t": "prose", "h": "Sisters’ meeting", "id": "sisters", "p": [
                 "The sisters’ meeting via Zoom gives our sisters the opportunity to study God’s Word and special topics of interest while connecting "
-                "through sharing life experiences. Non-believers are welcome to attend."]},
+                "through sharing life experiences. Non-believers are welcome to attend. Please contact May Gau (<a href=\"mailto:jtgau@yahoo.com\">jtgau@yahoo.com</a>) for details."]},
             {"t": "confirm", "text": "On which day and at what time do the English-speaking sisters meet? (The Chinese page says Thursday at 2 PM.)"},
             {"t": "prose", "h": "Youth meeting", "id": "youth", "p": [
                 "The burden of the youth program is to help young ones know God’s Word and connect with others who have a heart for Jesus. "
                 "The only way to “flee youthful lusts” from this world is to “pursue righteousness, faith, love, peace with those who call on the Lord "
-                "out of a pure heart” (2 Timothy 2:22)."],
+                "out of a pure heart” (2 Timothy 2:22). Please contact Peter Dong (<a href=\"mailto:lesphys@gmail.com\">lesphys@gmail.com</a>) for details on youth gatherings."],
              "cta": ("More about youth meetings", "youth.html")},
             {"t": "prose", "h": "Small groups", "id": "small-groups", "p": [
                 "Study and apply God’s Word with other believers in the home setting. Adults and families are welcome."]},
             {"t": "confirm", "text": "When and where do small groups meet, and whom should a visitor contact? The old site never says."},
-            {"t": "contact"},
         ],
         "notes": [
             "The title and the Psalm verse show fully (a white block covered them on the old page).",
             "A Small Groups section was added, because the home page links to it and the old Meetings page said nothing about it.",
             "“Learn More” now says “More about youth meetings”.",
-            "Names, emails and phone numbers of individual members were replaced by one contact block.",
+            "Contacts are exactly as on the old page, written as plain sentences.",
         ],
     },
     {
@@ -146,13 +145,13 @@ EN = [
         "blocks": [
             {"t": "hero", "title": "Children’s Service",
              "verse": {"text": "Train up a child in the way he should go; even when he is old he will not depart from it.", "ref": "Proverbs 22:6"}},
-            {"t": "prose", "p": ["During each worship service our children will have time to deepen their relationship with Christ."]},
+            {"t": "prose", "p": ["During each worship service our children will have time to deepen their relationship with Christ. They learn about God through Bible-based character lessons and structured play."]},
             {"t": "cards", "h": "Classes", "items": [
-                {"h": "Pre-K", "tag": "Sunday worship", "p": "Bible-based lessons and structured play for our youngest."},
-                {"h": "1st-2nd grade", "tag": "Sunday worship", "p": "Learning about God through Bible characters and play."},
-                {"h": "3rd-5th grade", "tag": "Sunday worship", "p": "Bible-based character lessons and growing together."},
+                {"h": "Pre-K", "tag": "Sunday worship"},
+                {"h": "1st-2nd grade", "tag": "Sunday worship"},
+                {"h": "3rd-5th grade", "tag": "Sunday worship"},
             ]},
-            {"t": "confirm", "text": "What is the youngest age the Children’s Service takes? The class descriptions above are placeholders, so please send better ones."},
+            {"t": "confirm", "text": "What is the youngest age the Children’s Service takes?"},
             {"t": "confirm", "text": "Photos of children: have the parents agreed in writing? Until then, this preview shows no photos."},
             {"t": "cta", "text": "Bringing children for the first time?", "actions": [("Contact us", "get-connected.html", "primary")]},
         ],
@@ -169,8 +168,8 @@ EN = [
         "blocks": [
             {"t": "hero", "title": "Junior high and high school events",
              "verse": {"text": "Let no one despise your youth, but be a pattern to the believers in word, in conduct, in love, in faith, in purity.", "ref": "1 Timothy 4:12"}},
-            {"t": "prose", "h": "Upcoming events", "p": ["No youth event is listed right now. Ask us and we will tell you about the next one."]},
-            {"t": "confirm", "text": "What is the next youth event, and who is the contact for youth questions?"},
+            {"t": "prose", "h": "Upcoming events", "p": ["Please contact Peter Dong (<a href=\"mailto:lesphys@gmail.com\">lesphys@gmail.com</a>) with any youth-related questions."]},
+            {"t": "confirm", "text": "What is the next youth event? The old page lists none, only the contact."},
             {"t": "prose", "h": "About youth meetings", "p": [
                 "The burden of the youth program is to help young ones know God’s Word and connect with others who have a heart for Jesus. "
                 "The only way to “flee youthful lusts” from this world is to “pursue righteousness, faith, love, peace with those who call on the Lord "
@@ -195,9 +194,14 @@ EN = [
             {"t": "confirm", "text": "Is there a next event to announce? When there is, it goes here with a clear “Register” link."},
             {"t": "past", "h": "Past events", "items": [
                 {"h": "February 2026 English Conference in Naperville", "date": "February 14-15, 2026",
-                 "p": "A regional conference with three meetings, dinner on Saturday and lunch on the Lord’s Day, on the topic "
-                      "“Christ, the Church, and Building in 1 Corinthians”. Schedule: February 14, 3:00 to 5:00 p.m. Meeting 1, "
-                      "5:00 to 6:30 p.m. dinner, 6:30 to 8:30 p.m. Meeting 2. February 15, 9:30 a.m. to 12:00 p.m. Lord’s table and Meeting 3."},
+                 "p": "Dear saints, we were delighted to invite you to a regional conference on February 14-15, 2026 in Naperville, Illinois, "
+                      "in our new meeting hall. We had three meetings together and time for sharing and fellowship. The church was pleased to provide lodging "
+                      "for those who requested it as well as children’s service for all ages during the meetings, dinner on Saturday and lunch on the Lord’s Day. "
+                      "Translation into Chinese was also provided. The topic of the conference was “Christ, the Church, and Building in 1 Corinthians”. "
+                      "Rex Beck and a brother from Cleveland were the conference speakers. "
+                      "Schedule: February 14, 3:00 to 5:00 p.m. Meeting 1, 5:00 to 6:30 p.m. dinner, 6:30 to 8:30 p.m. Meeting 2. "
+                      "February 15, 9:30 a.m. to 12:00 p.m. Lord’s table and Meeting 3. Location: 8 S 130 Wehrli Road, Naperville, IL 60540. "
+                      "Your brothers from the church in Naperville, Peter Dong, Ben Samulak, Simon Song."},
                 {"h": "Church picnic", "date": "June 2, 2024", "p": "Singing our praises to God.", "photos": True},
                 {"h": "Church picnic", "date": "August 27, 2023", "p": "", "photos": True},
                 {"h": "Church picnic", "date": "June 25, 2023", "p": "", "photos": True},

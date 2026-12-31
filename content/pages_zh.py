@@ -12,7 +12,7 @@ ZH = [
             {"t": "hero", "title": "瑞珀教会", "sub": "为着所有信徒，在这城市聚会的教会", "home": True,
              "actions": [("获取路线", DIRECTIONS, "primary")]},
             {"t": "facts", "items": [
-                {"label": "星期日上午10点", "text": "主日敬拜上午10点至12点。"},
+                {"label": "星期日上午10点", "text": "主日敬拜上午10点至12点。详情请与宋新民（Simon Song）弟兄联系（<a href=\"mailto:shinmin.song@gmail.com\">shinmin.song@gmail.com</a>，(630) 294-5065）。"},
                 {"label": "中英文联合敬拜", "text": "每月的第一个主日。"},
                 {"label": "地点", "text": "8 S 130 Wehrli Road<br>Naperville, IL 60540"},
             ]},
@@ -84,19 +84,18 @@ ZH = [
             {"t": "confirm", "text": "英文页面和这里写的聚会地点不一致，请教会确认现在的安排。(Please confirm where each language meets now.)"},
             {"t": "prose", "h": "教会祷告", "p": [
                 "每周二为教会祷告。每月第一周的祷告为中英语联合祷告。每月第三周祷告为中文祷告。"
-                "周二晚8点在教会或线上（Zoom）。其他的祷告在各组。"]},
+                "周二晚8点在教会或线上（Zoom）。其他的祷告在各组。详情请与高振腾弟兄（Louis Gau，<a href=\"mailto:louisgau@gmail.com\">louisgau@gmail.com</a>，(630) 946-9998）联系。"]},
             {"t": "prose", "h": "姊妹聚会", "p": [
                 "姊妹聚会每周四下午2点在线上（Zoom）举行。聚会让姊妹间增进了解，一起学神的话，分享生活中的经历，也学习讨论大家感兴趣的话题。"
-                "欢迎未信主的朋友们加入。"]},
+                "欢迎未信主的朋友们加入。详情请与 Joy Dong（630-309-1118）联系。"]},
             {"t": "prose", "h": "青少年聚会", "p": [
                 "青少年聚会帮助青年人学习神的话，把爱神的青年人联系在一起。"
-                "要“逃避少年的私欲”，青年人就要“同那清心祷告主的人追求公义、信德、仁爱、和平”（提摩太后书 2:22）。"]},
-            {"t": "contact", "zh": True},
+                "要“逃避少年的私欲”，青年人就要“同那清心祷告主的人追求公义、信德、仁爱、和平”（提摩太后书 2:22）。详情请与 Peter Dong（<a href=\"mailto:lesphys@gmail.com\">lesphys@gmail.com</a>）联系。"]},
         ],
         "notes": [
             "The four headings follow the order of the page: 主日敬拜, 教会祷告, 姊妹聚会, 青少年聚会. On the old page, 姊妹聚会 stood alone at the bottom of the phone version.",
             "Punctuation is fixed: （Zoom） has matching brackets, the time is 周二晚8点, and the verse uses “ ” quotation marks.",
-            "Names and phone numbers of individual members were replaced by one contact block.",
+            "Contacts are exactly as on the old page.",
         ],
     },
     {

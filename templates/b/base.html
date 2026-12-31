@@ -1,4 +1,4 @@
-{% from "common.html" import leaf, staging, notes with context %}
+{% from "common.html" import leaf, staging, notes, footer_cols with context %}
 {% from "blocks.html" import render with context %}
 <!doctype html>
 <html lang="{{ s.lang }}">
@@ -38,20 +38,9 @@
 <div class="wrap">{{ notes() }}</div>
 </main>
 <footer class="site-footer">
+  <p class="f-name wrap">{{ leaf("leaf") }} {{ s.church }}</p>
   <div class="footer-inner">
-    <section class="f-brand">
-      <p class="f-name">{{ leaf("leaf") }} {{ s.church }}</p>
-      <p>{{ s.tagline }}</p>
-    </section>
-    <section>
-      <h2>{{ s.f_place }}</h2>
-      <p>8 S 130 Wehrli Road<br>Naperville, IL 60540</p>
-      <p>{{ s.sunday }}</p>
-    </section>
-    <section>
-      <h2>{{ s.f_contact }}</h2>
-      <p>{{ s.contact_text }}</p>
-    </section>
+    {{ footer_cols() }}
   </div>
   <p class="copy">{{ s.copy }}</p>
 </footer>

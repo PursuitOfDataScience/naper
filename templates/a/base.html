@@ -1,4 +1,4 @@
-{% from "common.html" import leaf, staging, notes with context %}
+{% from "common.html" import leaf, staging, notes, footer_cols with context %}
 {% from "blocks.html" import render with context %}
 <!doctype html>
 <html lang="{{ s.lang }}">
@@ -43,19 +43,7 @@
 </main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <section>
-      <h2>{{ s.f_contact }}</h2>
-      <p>{{ s.contact_text }}</p>
-    </section>
-    <section>
-      <h2>{{ s.f_place }}</h2>
-      <p>8 S 130 Wehrli Road<br>Naperville, IL 60540</p>
-      <p>{{ s.sunday }}</p>
-    </section>
-    <section>
-      <h2>{{ s.f_pages }}</h2>
-      <ul>{% for href, label, current in nav_items %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}</ul>
-    </section>
+    {{ footer_cols() }}
   </div>
   <p class="copy">{{ s.copy }}</p>
 </footer>

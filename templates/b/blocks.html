@@ -1,11 +1,12 @@
-{% from "common.html" import confirm, contact, address_box, map, backtop, form with context %}
+{% from "common.html" import confirm, address_box, map, backtop, form with context %}
 {% macro actions(items) %}
 <p class="actions">{% for label, href, kind in items %}<a class="btn btn-{{ kind }}" href="{{ href }}">{{ label }}</a>{% endfor %}</p>
 {% endmacro %}
 
 {% macro render(b) %}
 {% if b.t == "hero" %}
-<section class="hero{% if b.home %} hero-home{% endif %}">
+<section class="hero{% if b.home %} hero-home{% endif %}{% if img %} has-photo{% endif %}">
+  {% if img %}<img class="hero-img" src="{{ up }}assets/photos/{{ img.name }}.jpg" alt="" width="1600" height="1000" style="object-position:{{ img.pos }}">{% endif %}
   <div class="wrap hero-grid">
     <div class="hero-copy">
       {% if b.kicker %}<p class="kicker">{{ b.kicker }}</p>{% endif %}
@@ -38,7 +39,7 @@
     <article class="card">
       <p class="tag">{{ c.tag }}</p>
       <h3>{{ c.h }}</h3>
-      <p>{{ c.p }}</p>
+      {% if c.p %}<p>{{ c.p }}</p>{% endif %}
       {% if c.href %}<p><a class="more" href="{{ c.href }}">{{ ("Read more" if lang == "en" else "了解更多") }} <span aria-hidden="true">&rarr;</span><span class="visually-hidden">: {{ c.h }}</span></a></p>{% endif %}
     </article>
     {% endfor %}
@@ -68,7 +69,6 @@
 {% elif b.t == "cta" %}
 <section class="wrap cta"><div class="cta-box"><p>{{ b.text }}</p>{{ actions(b.actions) }}</div></section>
 {% elif b.t == "confirm" %}<div class="wrap">{{ confirm(b) }}</div>
-{% elif b.t == "contact" %}<div class="wrap">{{ contact(b) }}</div>
 {% elif b.t == "address" %}<div class="wrap">{{ address_box(b) }}</div>
 {% elif b.t == "map" %}<div class="wrap">{{ map(b) }}</div>
 {% elif b.t == "form" %}<div class="wrap">{{ form(b) }}</div>

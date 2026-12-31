@@ -5,12 +5,21 @@
 <aside class="confirm" role="note"><strong>{{ s.confirm }}:</strong> {{ b.text }}</aside>
 {% endmacro %}
 
-{% macro contact(b) %}
-<section class="contact-box" aria-labelledby="contact-h">
-  <h2 id="contact-h">{{ s.f_contact }}</h2>
-  <p>{{ s.contact_text }}</p>
-  {% if lang == "en" %}<p><a class="btn btn-primary" href="{{ root }}get-connected.html">Contact us</a></p>
-  {% else %}<p><a class="btn btn-primary" href="../get-connected.html">Contact us (English page)</a></p>{% endif %}
+{% macro person(p) %}<p class="person"><strong>{{ p[0] }}</strong><br><a href="mailto:{{ p[1] }}">{{ p[1] }}</a><br><a href="tel:{{ p[2]|replace(' ','')|replace('(','')|replace(')','-') }}">{{ p[2] }}</a></p>{% endmacro %}
+
+{% macro footer_cols() %}
+<section>
+  <h2>{{ s.f_contact }}</h2>
+  {% for p in general %}{{ person(p) }}{% endfor %}
+</section>
+<section>
+  <h2>{{ s.f_youth }}</h2>
+  {% for p in youth %}{{ person(p) }}{% endfor %}
+</section>
+<section>
+  <h2>{{ s.f_place }}</h2>
+  <p>8 S 130 Wehrli Road<br>Naperville, IL 60540</p>
+  <p>{{ s.sunday }}</p>
 </section>
 {% endmacro %}
 
