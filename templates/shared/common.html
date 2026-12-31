@@ -1,0 +1,88 @@
+{# Blocks whose markup is the same in both designs; each design styles the classes. #}
+{% macro leaf(cls="leaf") %}<svg class="{{ cls }}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M52 8C26 8 10 22 10 40c0 4 1 8 3 11 3-12 11-21 24-27-9 8-15 17-18 30 3 1 6 2 9 2 20 0 30-18 24-48z" fill="currentColor"/></svg>{% endmacro %}
+
+{% macro confirm(b) %}
+<aside class="confirm" role="note"><strong>{{ s.confirm }}:</strong> {{ b.text }}</aside>
+{% endmacro %}
+
+{% macro contact(b) %}
+<section class="contact-box" aria-labelledby="contact-h">
+  <h2 id="contact-h">{{ s.f_contact }}</h2>
+  <p>{{ s.contact_text }}</p>
+  {% if lang == "en" %}<p><a class="btn btn-primary" href="{{ root }}get-connected.html">Contact us</a></p>
+  {% else %}<p><a class="btn btn-primary" href="../get-connected.html">Contact us (English page)</a></p>{% endif %}
+</section>
+{% endmacro %}
+
+{% macro address_box(b) %}
+<section class="address-box" aria-labelledby="addr-h">
+  <h2 id="addr-h">{{ s.f_place }}</h2>
+  <p class="address">8 S 130 Wehrli Road<br>Naperville, IL 60540</p>
+  <p>{{ s.sunday }}</p>
+  <p><a class="btn btn-primary" href="{{ directions }}">{{ s.directions }}</a></p>
+</section>
+{% endmacro %}
+
+{% macro map(b) %}
+<div class="map"><iframe title="Map of The Church in Naperville, {{ address }}" src="{{ map_embed }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+{% endmacro %}
+
+{% macro backtop(b) %}
+<p class="backtop"><a class="btn btn-secondary" href="#top">{{ s.top }}</a></p>
+{% endmacro %}
+
+{% macro form(b) %}
+{% set f = forms[b.id] %}
+<section class="form-card" aria-labelledby="form-h">
+  <h2 id="form-h">{{ f.title }}</h2>
+  <p class="demo-note" role="note">Demo only: nothing you type here is sent or saved.</p>
+  <form class="demo-form" novalidate data-thanks="{{ f.thanks|e }}">
+    {% for fld in f.fields %}
+    {% set id = b.id ~ "-" ~ fld.name %}
+    {% if fld.type == "radio" %}
+    <fieldset class="field">
+      <legend>{{ fld.label }}</legend>
+      <div class="choices">
+      {% for o in fld.options %}
+        <label class="choice"><input type="radio" name="{{ fld.name }}" value="{{ o }}"> {{ o }}</label>
+      {% endfor %}
+      </div>
+    </fieldset>
+    {% else %}
+    <div class="field">
+      <label for="{{ id }}">{{ fld.label }}{% if fld.req %} <span class="star" aria-hidden="true">*</span>{% endif %}</label>
+      {% if fld.type == "textarea" %}
+      <textarea id="{{ id }}" name="{{ fld.name }}" rows="5"{% if fld.req %} required aria-required="true"{% endif %}></textarea>
+      {% else %}
+      <input id="{{ id }}" name="{{ fld.name }}" type="{{ fld.type }}"{% if fld.ac %} autocomplete="{{ fld.ac }}"{% endif %}{% if fld.req %} required aria-required="true"{% endif %}{% if fld.required_if %} data-required-if="{{ fld.required_if }}"{% endif %}>
+      {% endif %}
+      <p class="error" hidden></p>
+    </div>
+    {% endif %}
+    {% endfor %}
+    <p class="req-note"><span class="star" aria-hidden="true">*</span> required</p>
+    <button class="btn btn-primary" type="submit">{{ f.submit }}</button>
+    <p class="privacy">{{ f.privacy }}</p>
+    <p class="thanks" role="status" tabindex="-1" hidden></p>
+  </form>
+</section>
+{% endmacro %}
+
+{% macro staging() %}
+<div class="staging" role="region" aria-label="{{ s.preview }}">
+  <p><strong>{{ s.preview }}, {{ options[opt].name }}.</strong> {{ s.preview_text }}</p>
+  <p class="staging-links">
+    <a href="{{ other_href }}">{{ s.see_other.format(options[other].name) }}</a>
+    <a href="{{ up }}index.html">{{ s.compare }}</a>
+    <a href="{{ suggest }}">{{ s.suggest }}</a>
+  </p>
+</div>
+{% endmacro %}
+
+{% macro notes() %}
+<details class="staging-notes">
+  <summary>{{ s.notes }}</summary>
+  <ul>{% for n in page.notes %}<li>{{ n }}</li>{% endfor %}</ul>
+  <p><a class="btn btn-secondary" href="{{ suggest }}">{{ s.suggest }}</a></p>
+</details>
+{% endmacro %}

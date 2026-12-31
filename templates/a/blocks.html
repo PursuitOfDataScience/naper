@@ -1,0 +1,70 @@
+{% from "common.html" import confirm, contact, address_box, map, backtop, form with context %}
+{% macro actions(items) %}
+<p class="actions">{% for label, href, kind in items %}<a class="btn btn-{{ kind }}" href="{{ href }}">{{ label }}</a>{% endfor %}</p>
+{% endmacro %}
+
+{% macro render(b) %}
+{% if b.t == "hero" %}
+<section class="banner{% if b.home %} banner-home{% endif %}">
+  <div class="wrap narrow">
+    {% if b.kicker %}<p class="kicker">{{ b.kicker }}</p>{% endif %}
+    <h1>{{ b.title }}</h1>
+    {% if b.sub %}<p class="sub">{{ b.sub }}</p>{% endif %}
+    {% if b.verse %}<blockquote class="banner-verse"><p>{{ b.verse.text }}</p><footer>{{ b.verse.ref }}</footer></blockquote>{% endif %}
+    {% if b.actions %}{{ actions(b.actions) }}{% endif %}
+  </div>
+</section>
+{% elif b.t == "facts" %}
+<section class="facts" aria-label="{{ s.sunday }}">
+  <div class="wrap facts-grid">
+    {% for i in b["items"] %}<div class="fact"><p class="fact-label">{{ i.label }}</p><p>{{ i.text }}</p></div>{% endfor %}
+  </div>
+</section>
+{% elif b.t == "prose" %}
+<section class="wrap narrow prose"{% if b.id %} id="{{ b.id }}"{% endif %}>
+  {% if b.h %}<h2>{{ b.h }}</h2>{% endif %}
+  {% for p in b.p %}<p>{{ p }}</p>{% endfor %}
+  {% if b.cta %}<p><a class="more" href="{{ b.cta[1] }}">{{ b.cta[0] }} &raquo;</a></p>{% endif %}
+</section>
+{% elif b.t == "cards" %}
+<section class="wrap cards-section">
+  {% if b.h %}<h2 class="center">{{ b.h }}</h2>{% endif %}
+  <div class="cards">
+    {% for c in b["items"] %}
+    <article class="card">
+      <h3>{{ c.h }}</h3>
+      <p class="tag">{{ c.tag }}</p>
+      <p>{{ c.p }}</p>
+      {% if c.href %}<p><a class="more" href="{{ c.href }}">{{ ("READ MORE" if lang == "en" else "了解更多") }} &raquo;<span class="visually-hidden">: {{ c.h }}</span></a></p>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% elif b.t == "verse" %}
+<section class="verse-band">
+  <div class="wrap narrow">
+    {% if b.h %}<h2>{{ b.h }}</h2>{% endif %}
+    <blockquote><p>{{ b.text }}</p><footer>{{ b.ref }}</footer></blockquote>
+  </div>
+</section>
+{% elif b.t == "past" %}
+<section class="wrap narrow past">
+  <h2>{{ b.h }}</h2>
+  {% for e in b["items"] %}
+  <article class="past-item">
+    <h3>{{ e.h }} <span class="date">{{ e.date }}</span></h3>
+    {% if e.p %}<p>{{ e.p }}</p>{% endif %}
+    {% if e.photos %}<p class="photo-slot">Photos coming soon.</p>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% elif b.t == "cta" %}
+<section class="wrap narrow center cta"><p>{{ b.text }}</p>{{ actions(b.actions) }}</section>
+{% elif b.t == "confirm" %}<div class="wrap narrow">{{ confirm(b) }}</div>
+{% elif b.t == "contact" %}<div class="wrap narrow">{{ contact(b) }}</div>
+{% elif b.t == "address" %}<div class="wrap narrow">{{ address_box(b) }}</div>
+{% elif b.t == "map" %}<div class="wrap">{{ map(b) }}</div>
+{% elif b.t == "form" %}<div class="wrap narrow">{{ form(b) }}</div>
+{% elif b.t == "backtop" %}<div class="wrap narrow center">{{ backtop(b) }}</div>
+{% endif %}
+{% endmacro %}

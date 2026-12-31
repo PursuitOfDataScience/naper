@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Church in Naperville: two staging designs</title>
+<meta name="description" content="Two preview designs for the church website. Look at both and tell us which you prefer.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="assets/leaf.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.65 system-ui,-apple-system,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#1F2933;background:#F7F5F0}
+a{color:#012646;text-underline-offset:3px}
+:focus-visible{outline:3px solid #1A6FD1;outline-offset:2px}
+.bar{background:#FFF4CC;color:#4A3B00;border-bottom:1px solid #C9A227;text-align:center;padding:8px 16px;font-size:15px}
+main{max-width:980px;margin:0 auto;padding:40px 20px 60px}
+h1{font-size:34px;line-height:1.2;margin:0 0 10px;color:#012646}
+h2{font-size:22px;margin:40px 0 12px;color:#012646}
+.lead{font-size:19px;margin:0 0 28px;max-width:700px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.opt{background:#fff;border-radius:14px;border:1px solid #D9D4C7;overflow:hidden;display:flex;flex-direction:column}
+.swatch{height:120px;display:flex;align-items:flex-end;padding:14px 18px;color:#fff;font-size:15px;font-weight:600}
+.a .swatch{background:#012646}.b .swatch{background:linear-gradient(135deg,#0F4C5C,#0A3641)}
+.a .swatch span{font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:700}
+.b .swatch span{font-family:Georgia,serif;font-size:26px}
+.body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.body p{margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.btn{display:inline-block;padding:11px 22px;border:2px solid #012646;border-radius:8px;font-weight:700;text-decoration:none;background:#012646;color:#fff}
+.btn:hover{background:#fff;color:#012646}
+.btn.alt{background:#fff;color:#012646}.btn.alt:hover{background:#012646;color:#fff}
+ol{padding-left:22px}li{margin:8px 0}
+.small{font-size:15px;color:#4B5866}
+@media (max-width:720px){.grid{grid-template-columns:1fr}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="bar"><strong>Staging preview.</strong> Not the official church website. Nothing here is sent or saved.</div>
+<main>
+  <h1>The Church in Naperville: two ideas for the new website</h1>
+  <p class="lead">Both previews use the same words and the same fixes from the review. Only the design differs. Open each one, click around on a computer and on a phone, then tell us which you prefer.</p>
+  <div class="grid">
+    {% for key, o in options.items() %}
+    <section class="opt {{ key }}" aria-labelledby="h-{{ key }}">
+      <div class="swatch"><span>{{ o.nick }}</span></div>
+      <div class="body">
+        <h2 id="h-{{ key }}" style="margin:0">{{ o.name }}: {{ o.nick }}</h2>
+        <p>{{ o.blurb }}</p>
+        <p class="btns"><a class="btn" href="{{ key }}/index.html">Open {{ o.name }}</a>
+        <a class="btn alt" href="{{ key }}/zh/index.html" lang="zh-Hans">中文 {{ o.name }}</a></p>
+      </div>
+    </section>
+    {% endfor %}
+  </div>
+
+  <h2>How to give your opinion</h2>
+  <ol>
+    <li>Open both options. Use the menu, point at the items, try the forms, then look at them on a phone.</li>
+    <li>On any page, open <strong>What changed on this page</strong> at the bottom to see what is different from today&rsquo;s site.</li>
+    <li>Yellow boxes marked <strong>Church to confirm</strong> are questions only the church can answer.</li>
+    <li>Vote for A or B, or say something about one page, on GitHub (a free account is needed):</li>
+  </ol>
+  <p class="btns" style="display:flex;gap:10px;flex-wrap:wrap">
+    <a class="btn" href="{{ repo }}/issues/new?template=vote.yml">Vote: A or B</a>
+    <a class="btn alt" href="{{ repo }}/issues/new?template=suggestion.yml">Suggest a change</a>
+    <a class="btn alt" href="{{ repo }}/issues">See what others said</a>
+  </p>
+  <p class="small">No GitHub account? Tell the person who sent you this link, and they will add your opinion.</p>
+</main>
+</body>
+</html>

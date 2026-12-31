@@ -1,0 +1,27 @@
+name: Suggest a change
+description: Something to fix, add or reword on the preview website
+title: "Suggestion: "
+labels: ["suggestion"]
+body:
+  - type: dropdown
+    id: option
+    attributes:
+      label: Which option?
+      options:
+        - Option A
+        - Option B
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Which page?
+      placeholder: Home, Meetings, Location ...
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: What should change?
+      description: Say what you see now and what you would like instead.
+    validations:
+      required: true

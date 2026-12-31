@@ -1,0 +1,63 @@
+{% from "common.html" import leaf, staging, notes with context %}
+{% from "blocks.html" import render with context %}
+<!doctype html>
+<html lang="{{ s.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description|e }}">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="{{ up }}assets/leaf.svg">
+<link rel="stylesheet" href="{{ root }}style.css">
+<script src="{{ up }}assets/site.js" defer></script>
+</head>
+<body class="opt-a lang-{{ lang }}" id="top">
+<a class="skip" href="#main">{{ s.skip }}</a>
+{{ staging() }}
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="{{ root }}index.html" aria-label="{{ s.church }}, {{ s.home_label }}">
+      {{ leaf("leaf") }}
+      <span class="brand-text">
+        <span class="brand-name">{{ s.church }}</span>
+        <span class="brand-tag">{{ s.tagline }}</span>
+      </span>
+    </a>
+    <a class="lang-switch" href="{{ s.switch[1] }}" lang="{{ s.switch[2] }}">{{ s.switch[0] }}</a>
+  </div>
+  <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">{{ s.menu }}</button>
+  <nav id="site-nav" aria-label="{{ s.main_nav }}">
+    <ul>
+      {% for href, label, current in nav_items %}
+      <li><a href="{{ href if href != 'index.html' else 'index.html' }}"{% if current %} aria-current="page"{% endif %}>{{ label }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+</header>
+<main id="main">
+{% for b in page.blocks %}
+{{ render(b) }}
+{% endfor %}
+<div class="wrap">{{ notes() }}</div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <section>
+      <h2>{{ s.f_contact }}</h2>
+      <p>{{ s.contact_text }}</p>
+    </section>
+    <section>
+      <h2>{{ s.f_place }}</h2>
+      <p>8 S 130 Wehrli Road<br>Naperville, IL 60540</p>
+      <p>{{ s.sunday }}</p>
+    </section>
+    <section>
+      <h2>{{ s.f_pages }}</h2>
+      <ul>{% for href, label, current in nav_items %}<li><a href="{{ href }}">{{ label }}</a></li>{% endfor %}</ul>
+    </section>
+  </div>
+  <p class="copy">{{ s.copy }}</p>
+</footer>
+</body>
+</html>

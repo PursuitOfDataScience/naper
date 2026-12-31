@@ -1,0 +1,21 @@
+name: Vote, Option A or B
+description: Tell us which design you prefer
+title: "Vote: "
+labels: ["vote"]
+body:
+  - type: dropdown
+    id: choice
+    attributes:
+      label: Which design do you prefer?
+      options:
+        - Option A (Classic)
+        - Option B (Modern)
+        - Parts of both
+        - Neither
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why?
+      description: A sentence or two is enough. Which parts did you like most?
