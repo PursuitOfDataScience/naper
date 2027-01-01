@@ -89,6 +89,8 @@ def check_pages():
         for prev, cur in zip(p.headings, p.headings[1:]):
             if cur > prev + 1:
                 err(f"{rel}: heading jumps from h{prev} to h{cur}")
+        if re.search(r"<built-in method|object at 0x|\{\{|\{%", f.read_text(encoding="utf-8")):
+            err(f"{rel}: template code printed instead of text")
         if p.iframes_no_title or p.imgs_no_alt:
             err(f"{rel}: iframe without title or img without alt")
         for fid in p.fields:
