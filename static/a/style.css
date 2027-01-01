@@ -42,7 +42,7 @@ a:hover{background:var(--pale)}
 .brand:hover{background:none}
 .logo{width:44px;height:46px;color:var(--navy);flex:none}
 .brand-text{display:flex;flex-direction:column}
-.brand-name{font:700 22px/1.2 var(--head);letter-spacing:.02em;text-transform:uppercase}
+.brand-name{font:700 22px/1.2 var(--head);letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
 .brand-tag{font-size:14px;color:var(--ink)}
 .lang-switch{white-space:nowrap;position:absolute;right:20px;top:18px;font-weight:600;padding:4px 10px;border:1px solid var(--navy);border-radius:4px;text-decoration:none}
 .lang-switch:hover{background:var(--navy);color:#fff}
@@ -129,18 +129,22 @@ input:hover,textarea:hover{border-color:var(--navy)}
 .site-footer p{margin:0 0 8px}.site-footer ul{margin:0;padding:0;list-style:none}.site-footer li{margin:0 0 6px}
 .copy{text-align:center;border-top:1px solid #4a4a4a;margin:12px 0 0!important;padding:14px}
 
-/* phone */
-@media (max-width:760px){
-  body{font-size:16px}
-  .header-inner{justify-content:flex-start;padding:16px 16px 10px;gap:10px}
-  .brand-name{font-size:17px}.brand-tag{display:none}.logo{width:36px;height:38px}
-  .lang-switch{position:static;margin-left:auto}
+/* menu button whenever the full menu would not fit on one row */
+@media (max-width:940px){
   .menu-btn{display:block;width:calc(100% - 32px);margin:0 16px 10px;padding:12px;background:#fff;border:2px solid var(--navy);color:var(--navy);font:700 15px var(--body);border-radius:4px;letter-spacing:.04em;text-transform:uppercase}
   .menu-btn[aria-expanded=true]{background:var(--pale)}
   nav{display:none}nav.open{display:block}
   nav ul{flex-direction:column;gap:0}
   nav a{padding:14px 16px;border-bottom:1px solid var(--line);border-left:4px solid transparent}
   nav a[aria-current=page]{border-bottom-color:var(--line);border-left-color:var(--navy);background:var(--pale)}
+}
+
+/* phone */
+@media (max-width:760px){
+  body{font-size:16px}
+  .header-inner{justify-content:flex-start;flex-wrap:wrap;padding:14px 14px 10px;gap:8px}.brand{gap:7px}
+  .brand-name{font-size:clamp(12px,3.3vw,20px)}.brand-tag{display:none}.logo{width:32px;height:34px}
+  .lang-switch{position:static;margin-left:auto}
   .banner h1{font-size:30px}
   .facts-grid,.cards,.footer-inner{grid-template-columns:1fr;gap:20px}
   .map iframe{height:300px}

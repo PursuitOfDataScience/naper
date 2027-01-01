@@ -4,6 +4,7 @@
     python build.py && python tests/check.py
 """
 import hashlib
+import html
 import re
 import sys
 from html.parser import HTMLParser
@@ -116,6 +117,21 @@ def check_pages():
     return len(pages)
 
 
+def check_same_content():
+    """Both options carry the same words, photos, maps and forms; only the design differs."""
+    def parts(opt, rel):
+        t = (SITE / opt / rel).read_text(encoding="utf-8")
+        m = re.sub(r"[\u2192\u00bb]|option [ab]", "", html.unescape(re.sub(r"<[^>]+>", " ", t[t.index("<main"):t.index("</main>")])).lower())
+        return {"words": sorted(m.split()), "photos": re.findall(r"photos/([\w-]+)", t),
+                "maps": t.count("<iframe"), "forms": t.count("<form")}
+    for f in sorted((SITE / "a").rglob("*.html")):
+        rel = f.relative_to(SITE / "a")
+        a, b = parts("a", rel), parts("b", rel)
+        for k in a:
+            if a[k] != b[k]:
+                err(f"{rel}: options A and B have different {k}")
+
+
 def check_privacy():
     """Contact details are published as on the current site: every email and
     phone number on the built site must come from content/ (nothing scraped in by accident)."""
@@ -180,10 +196,11 @@ if __name__ == "__main__":
     if not SITE.exists():
         sys.exit("run `python build.py` first")
     n = check_pages()
+    check_same_content()
     check_privacy()
     check_style()
     check_contrast()
     if errors:
         print("\n".join(errors))
         sys.exit(f"{len(errors)} problem(s)")
-    print(f"ok: {n} pages, links, headings, labels, privacy, contrast")
+    print(f"ok: {n} pages, same content in A and B, links, headings, labels, privacy, contrast")

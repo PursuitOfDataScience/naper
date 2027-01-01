@@ -6,15 +6,15 @@
 {% macro render(b) %}
 {% if b.t == "hero" %}
 <section class="hero{% if b.home %} hero-home{% endif %}{% if img %} has-photo{% endif %}">
-  {% if img %}<img class="hero-img" src="{{ up }}assets/photos/{{ img.name }}.jpg" alt="" width="1600" height="1000" style="object-position:{{ img.pos }}">{% endif %}
-  <div class="wrap hero-grid">
+  {% if img %}<img class="hero-img" src="{{ up }}assets/photos/{{ img.name }}.jpg" alt="{{ img.alt }}" width="1600" height="1000" style="object-position:{{ img.pos }}">{% endif %}
+  <div class="wrap">
     <div class="hero-copy">
       {% if b.kicker %}<p class="kicker">{{ b.kicker }}</p>{% endif %}
       <h1>{{ b.title }}</h1>
       {% if b.sub %}<p class="sub">{{ b.sub }}</p>{% endif %}
+      {% if b.verse %}<blockquote class="hero-verse"><p>{{ b.verse.text }}</p><footer>{{ b.verse.ref }}</footer></blockquote>{% endif %}
       {% if b.actions %}{{ actions(b.actions) }}{% endif %}
     </div>
-    {% if b.verse %}<blockquote class="hero-verse"><p>{{ b.verse.text }}</p><footer>{{ b.verse.ref }}</footer></blockquote>{% endif %}
   </div>
 </section>
 {% elif b.t == "facts" %}
