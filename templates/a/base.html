@@ -1,4 +1,4 @@
-{% from "common.html" import leaf, staging, notes, footer_cols with context %}
+{% from "common.html" import logo, staging, notes, footer_cols with context %}
 {% from "blocks.html" import render with context %}
 <!doctype html>
 <html lang="{{ s.lang }}">
@@ -8,9 +8,9 @@
 <title>{{ page.title }}</title>
 <meta name="description" content="{{ page.description|e }}">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" type="image/svg+xml" href="{{ up }}assets/leaf.svg">
-<link rel="stylesheet" href="{{ root }}style.css">
-<script src="{{ up }}assets/site.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="{{ up }}assets/icon.svg">
+<link rel="stylesheet" href="{{ root }}style.css?v={{ ver.css }}">
+<script src="{{ up }}assets/site.js?v={{ ver.js }}" defer></script>
 </head>
 <body class="opt-a lang-{{ lang }}" id="top">
 <a class="skip" href="#main">{{ s.skip }}</a>
@@ -18,11 +18,11 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="{{ root }}index.html" aria-label="{{ s.church }}, {{ s.home_label }}">
-      {{ leaf("leaf") }}
       <span class="brand-text">
         <span class="brand-name">{{ s.church }}</span>
         <span class="brand-tag">{{ s.tagline }}</span>
       </span>
+      {{ logo() }}
     </a>
     <a class="lang-switch" href="{{ s.switch[1] }}" lang="{{ s.switch[2] }}">{{ s.switch[0] }}</a>
   </div>

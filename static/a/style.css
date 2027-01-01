@@ -40,7 +40,7 @@ a:hover{background:var(--pale)}
 .header-inner{max-width:980px;margin:0 auto;padding:14px 20px 6px;display:flex;align-items:center;justify-content:center;position:relative}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--navy)}
 .brand:hover{background:none}
-.leaf{width:44px;height:44px;color:var(--navy);flex:none}
+.logo{width:44px;height:46px;color:var(--navy);flex:none}
 .brand-text{display:flex;flex-direction:column}
 .brand-name{font:700 22px/1.2 var(--head);letter-spacing:.02em;text-transform:uppercase}
 .brand-tag{font-size:14px;color:var(--ink)}
@@ -133,7 +133,7 @@ input:hover,textarea:hover{border-color:var(--navy)}
 @media (max-width:760px){
   body{font-size:16px}
   .header-inner{justify-content:flex-start;padding:16px 16px 10px;gap:10px}
-  .brand-name{font-size:17px}.brand-tag{display:none}.leaf{width:36px;height:36px}
+  .brand-name{font-size:17px}.brand-tag{display:none}.logo{width:36px;height:38px}
   .lang-switch{position:static;margin-left:auto}
   .menu-btn{display:block;width:calc(100% - 32px);margin:0 16px 10px;padding:12px;background:#fff;border:2px solid var(--navy);color:var(--navy);font:700 15px var(--body);border-radius:4px;letter-spacing:.04em;text-transform:uppercase}
   .menu-btn[aria-expanded=true]{background:var(--pale)}

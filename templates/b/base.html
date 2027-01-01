@@ -1,5 +1,4 @@
-{% from "common.html" import staging, notes, footer_cols with context %}
-{% from "logo.html" import logo %}
+{% from "common.html" import logo, staging, notes, footer_cols with context %}
 {% from "blocks.html" import render with context %}
 <!doctype html>
 <html lang="{{ s.lang }}">
@@ -9,9 +8,9 @@
 <title>{{ page.title }}</title>
 <meta name="description" content="{{ page.description|e }}">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" type="image/svg+xml" href="{{ up }}assets/logo.svg">
-<link rel="stylesheet" href="{{ root }}style.css">
-<script src="{{ up }}assets/site.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="{{ up }}assets/icon.svg">
+<link rel="stylesheet" href="{{ root }}style.css?v={{ ver.css }}">
+<script src="{{ up }}assets/site.js?v={{ ver.js }}" defer></script>
 </head>
 <body class="opt-b lang-{{ lang }}" id="top">
 <a class="skip" href="#main">{{ s.skip }}</a>

@@ -8,6 +8,7 @@ The same content (content/*.py) is rendered with two different design
 templates (templates/a, templates/b), so the two options differ in look
 and layout, never in wording.
 """
+import hashlib
 import shutil
 import sys
 from pathlib import Path
@@ -108,7 +109,13 @@ def suggest_url(opt, lang, page):
             f"&option={quote(OPTIONS[opt]['name'])}&page={quote(label)}")
 
 
+def version(path):
+    """Short content hash for ?v=..., so a browser never pairs a new page with an old cached stylesheet."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+
+
 def render_option(env, opt):
+    ver = {"css": version(ROOT / "static" / opt / "style.css"), "js": version(ROOT / "static" / "shared" / "site.js")}
     for lang, pages, nav in (("en", EN, EN_NAV), ("zh", ZH, ZH_NAV)):
         s = STR[lang]
         for page in pages:
@@ -119,7 +126,7 @@ def render_option(env, opt):
             img = PAGE_IMAGES.get((lang, page["key"]))
             html = env.get_template("base.html").render(
                 img=img and {"name": img, "alt": IMAGES[img][0], "pos": IMAGES[img][1]},
-                opt=opt, options=OPTIONS, other=other, lang=lang, s=s, page=page, nav=nav, root=root, up=up,
+                opt=opt, ver=ver, options=OPTIONS, other=other, lang=lang, s=s, page=page, nav=nav, root=root, up=up,
                 file=file, forms=FORMS, general=GENERAL, youth=YOUTH, address=ADDRESS, directions=DIRECTIONS, map_embed=MAP_EMBED,
                 other_href=f"{up}{other}/{file}", suggest=suggest_url(opt, lang, page), repo=REPO,
                 nav_items=[(f"{k}.html", lbl, k == page["key"]) for k, lbl in nav],

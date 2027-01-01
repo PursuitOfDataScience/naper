@@ -3,6 +3,7 @@
 
     python build.py && python tests/check.py
 """
+import hashlib
 import re
 import sys
 from html.parser import HTMLParser
@@ -10,6 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "_site"
+OPTIONS = ("a", "b")
 errors = []
 
 
@@ -95,6 +97,11 @@ def check_pages():
             if re.match(r"(https?:|mailto:|tel:|data:)", ref):
                 continue
             target, _, frag = ref.partition("#")
+            target, _, query = target.partition("?")
+            if target.endswith((".css", ".js")):
+                want = "v=" + hashlib.sha256((f.parent / target).resolve().read_bytes()).hexdigest()[:10]
+                if query != want:
+                    err(f"{rel}: {ref} needs ?{want}, or browsers mix new pages with old styles")
             t = f if not target else (f.parent / target).resolve()
             if t.is_dir():
                 t = t / "index.html"
@@ -104,6 +111,8 @@ def check_pages():
                 tp = pages.get(t) or parse(t)
                 if frag != "top" and frag not in tp.ids:
                     err(f"{rel}: missing anchor {ref}")
+        if rel.parts[0] in OPTIONS and f.read_text(encoding="utf-8").count('class="logo"') < 1:
+            err(f"{rel}: the church logo is missing")
     return len(pages)
 
 
