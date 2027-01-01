@@ -9,7 +9,7 @@
 | | Look | Best for |
 | :- | :- | :- |
 | **Option A, Classic** | Navy and cream, serif headings, one centered header | A calm, familiar feel close to today's site |
-| **Option B, Modern** | Teal and sand, sticky pill menu, big cards | A warmer, larger, friendlier first impression |
+| **Option B, Modern** | Navy and cream with the church logo, sticky pill menu, photo banners, big cards | A warmer, larger, friendlier first impression |
 
 Both use the same words and include every fix from the review (working menu, clear hover colors, aligned pages, phone-friendly home page, new forms, English and 中文 pages).
 

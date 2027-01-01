@@ -151,10 +151,10 @@ PAIRS = {
           ("#2F2E2E", "#E6EEF5", "menu text on banner"), ("#5F5842", "#FFFFFF", "READ MORE"), ("#5F5842", "#FCFBF7", "READ MORE on cream"),
           ("#5F5842", "#E6EEF5", "verse reference"), ("#E6E6E6", "#2D2D2D", "footer"), ("#FFFFFF", "#012646", "primary button"),
           ("#4A3B00", "#FFF4CC", "confirm note"), ("#A10000", "#FCFBF7", "required star"), ("#012646", "#FCFBF7", "navy on cream")],
-    "B": [("#1F2933", "#FBF6EE", "body text"), ("#0F4C5C", "#FBF6EE", "headings"), ("#A8481A", "#FBF6EE", "links on sand"),
-          ("#A8481A", "#FFFFFF", "links on white"), ("#FFFFFF", "#0F4C5C", "nav current"), ("#0A3641", "#E3EEF0", "menu hover"),
-          ("#FFFFFF", "#0A3641", "hero text"), ("#E3EEF0", "#0A3641", "footer"), ("#4B5866", "#FBF6EE", "muted text"),
-          ("#4B5866", "#FFFFFF", "muted on white"), ("#0A3641", "#FFFFFF", "button hover"), ("#4A3B00", "#FFF4CC", "confirm note"),
+    "B": [("#2F2E2E", "#FBF8F0", "body text"), ("#012646", "#FBF8F0", "headings"), ("#6B634F", "#FBF8F0", "links on cream"),
+          ("#6B634F", "#FFFFFF", "links on white"), ("#FFFFFF", "#012646", "nav current"), ("#011A31", "#F2EAD5", "menu hover and tags"),
+          ("#FFFFFF", "#011A31", "hero text"), ("#F2EAD5", "#011A31", "footer"), ("#534E40", "#FBF8F0", "muted text"),
+          ("#534E40", "#FFFFFF", "muted on white"), ("#011A31", "#FFFFFF", "button hover"), ("#4A3B00", "#FFF4CC", "confirm note"),
           ("#FFFFFF", "#1F2933", "staging bar"), ("#A10000", "#FFFFFF", "required star")],
 }
 

@@ -22,7 +22,7 @@ ZH = [
                 "教会有英语和中文敬拜。"],
              "cta": ("了解更多", "about.html")},
             {"t": "cards", "h": "事奉", "items": [
-                {"h": "儿童服侍", "tag": "幼儿至五年级",
+                {"h": "儿童服侍", "tag": "婴幼儿至五年级",
                  "p": "通过圣经中的人物和精心设计的游戏来认识神。", "href": "../children.html", "cta": "English page"},
                 {"h": "青少年服侍", "tag": "6至12年级",
                  "p": "和爱主的年轻人一起敬拜神并扎根在神的话里。", "href": "../youth.html", "cta": "English page"},
@@ -53,12 +53,14 @@ ZH = [
                 "除了耶稣基督以外我们没有其他的名称和教派。我们以神的话为唯一的真理。",
                 "在我们的聚会中，所有的弟兄姊妹都是参与者。我们一起享受，唱诗，祷告，分享。"
                 "主日我们享用主的饼和杯，然后是教会中老练的弟兄们传讲主的话。"
-                "我们每周有祷告聚会，姊妹聚会，查经小组，和青少年聚会。主日有儿童服侍。"
+                "我们每周有祷告聚会，查经小组，和青少年聚会。主日有儿童服侍。"
                 "我们也参与中西部地区教会的特会和训练。",
                 "瑞珀教会成立于1994年。瑞珀教会的名字是根据圣经里教会是以所在的城市为单位的原则。"
                 "1995年我们买下位于瑞珀市 24 W 175 Hobson Road 的一会所。"
                 "因扩展的需要，2001年我们买下位于 8 S 130 Wehrli Road 的二会所。"
-                "我们计划扩建二会所，以满足不同语言，儿童，青少年聚会，和其它教会活动的需要。"]},
+                "此后，我们在 8 S 130 Wehrli Road 建成了更大的新会所，以满足不同语言，儿童，青少年聚会，和其它教会活动的需要。"
+                "新会所已经正式启用，现在教会的聚会都在这一个会所举行。"]},
+            {"t": "confirm", "text": "新会所是否已经正式启用？启用日期是哪一天？(Has the grand opening been held, and on what date?)"},
             {"t": "prose", "h": "我怎样加入？", "p": [
                 "按照圣经的教导，进入基督身体的交通，就是加入教会的唯一途径是相信耶稣基督受洗而在主神圣的生命里重生。",
                 "也就是说，所有这地信主的已经属于当地的教会。如果你已经接受耶稣基督为你的救主，你已是教会的成员。"],
@@ -68,32 +70,30 @@ ZH = [
             "Corrections to the Chinese text: 城示 is now 城市, 目地 is 目的, 阔展 is 扩展, and 哥罗西 is 歌罗西书.",
             "The word 事奉 is used everywhere (the old site mixed it with 侍奉). Please check that this is the word the church prefers.",
             "Sentences end with the Chinese full stop, and the heading 我怎样加入？ is above its own answer, also on phones.",
+            "The history now ends with the new hall, and 姊妹聚会 is no longer in the list of weekly meetings.",
         ],
     },
     {
         "key": "meetings", "label": "事奉例会",
         "title": "事奉例会 | 瑞珀教会",
-        "description": "主日敬拜、教会祷告、姊妹聚会和青少年聚会的时间与联系方式。",
+        "description": "主日敬拜、教会祷告和青少年聚会的时间与联系方式。",
         "blocks": [
             {"t": "hero", "title": "来敬拜我们的王",
              "verse": {"text": "普天下当向耶和华欢呼！你们当乐意事奉耶和华，当来向他歌唱。", "ref": "诗篇 100:1-2"}},
             {"t": "prose", "h": "主日敬拜", "p": [
-                "我们的主日敬拜的时间是上午十点。英语敬拜在一会所。中文敬拜在二会所。"
+                "我们的主日敬拜的时间是上午十点。英语敬拜和中文敬拜都在同一个会所。"
                 "弟兄姊妹一起唱诗祷告赞美神，享用主的饼和杯。然后是主日信息，由教会中弟兄们传讲主的话。"
                 "主日有儿童服侍。结束后有午餐。"]},
-            {"t": "confirm", "text": "英文页面和这里写的聚会地点不一致，请教会确认现在的安排。(Please confirm where each language meets now.)"},
             {"t": "prose", "h": "教会祷告", "p": [
                 "每周二为教会祷告。每月第一周的祷告为中英语联合祷告。每月第三周祷告为中文祷告。"
                 "周二晚8点在教会或线上（Zoom）。其他的祷告在各组。详情请与高振腾弟兄（Louis Gau，<a href=\"mailto:louisgau@gmail.com\">louisgau@gmail.com</a>，(630) 946-9998）联系。"]},
-            {"t": "prose", "h": "姊妹聚会", "p": [
-                "姊妹聚会每周四下午2点在线上（Zoom）举行。聚会让姊妹间增进了解，一起学神的话，分享生活中的经历，也学习讨论大家感兴趣的话题。"
-                "欢迎未信主的朋友们加入。详情请与 Joy Dong（630-309-1118）联系。"]},
             {"t": "prose", "h": "青少年聚会", "p": [
                 "青少年聚会帮助青年人学习神的话，把爱神的青年人联系在一起。"
                 "要“逃避少年的私欲”，青年人就要“同那清心祷告主的人追求公义、信德、仁爱、和平”（提摩太后书 2:22）。详情请与 Peter Dong（<a href=\"mailto:lesphys@gmail.com\">lesphys@gmail.com</a>）联系。"]},
         ],
         "notes": [
-            "The four headings follow the order of the page: 主日敬拜, 教会祷告, 姊妹聚会, 青少年聚会. On the old page, 姊妹聚会 stood alone at the bottom of the phone version.",
+            "The three headings follow the order of the page: 主日敬拜, 教会祷告, 青少年聚会. The 姊妹聚会 section was removed.",
+            "Both languages now meet in one hall, so the two hall numbers are gone.",
             "Punctuation is fixed: （Zoom） has matching brackets, the time is 周二晚8点, and the verse uses “ ” quotation marks.",
             "Contacts are exactly as on the old page.",
         ],

@@ -1,4 +1,5 @@
-{% from "common.html" import leaf, staging, notes, footer_cols with context %}
+{% from "common.html" import staging, notes, footer_cols with context %}
+{% from "logo.html" import logo %}
 {% from "blocks.html" import render with context %}
 <!doctype html>
 <html lang="{{ s.lang }}">
@@ -8,7 +9,7 @@
 <title>{{ page.title }}</title>
 <meta name="description" content="{{ page.description|e }}">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" type="image/svg+xml" href="{{ up }}assets/leaf.svg">
+<link rel="icon" type="image/svg+xml" href="{{ up }}assets/logo.svg">
 <link rel="stylesheet" href="{{ root }}style.css">
 <script src="{{ up }}assets/site.js" defer></script>
 </head>
@@ -18,7 +19,7 @@
 <header class="site-header">
   <div class="header-inner">
     <a class="brand" href="{{ root }}index.html" aria-label="{{ s.church }}, {{ s.home_label }}">
-      {{ leaf("leaf") }}<span class="brand-name">{{ s.church }}</span>
+      <span class="brand-name">{{ s.church }}</span>{{ logo() }}
     </a>
     <button class="menu-btn" aria-expanded="false" aria-controls="site-nav">{{ s.menu }}</button>
     <nav id="site-nav" aria-label="{{ s.main_nav }}">
@@ -38,7 +39,7 @@
 <div class="wrap">{{ notes() }}</div>
 </main>
 <footer class="site-footer">
-  <p class="f-name wrap">{{ leaf("leaf") }} {{ s.church }}</p>
+  <p class="f-name wrap">{{ s.church }} {{ logo() }}</p>
   <div class="footer-inner">
     {{ footer_cols() }}
   </div>

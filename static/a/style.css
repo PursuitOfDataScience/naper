@@ -85,6 +85,7 @@ h3{font:700 20px/1.3 var(--head);color:var(--navy);margin:0 0 6px}
 .fact p{margin:0}.fact-label{font:700 20px/1.3 var(--head);color:var(--navy);margin-bottom:6px!important}
 .cards-section{padding-top:36px;padding-bottom:24px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.cards-4{grid-template-columns:repeat(4,1fr);gap:20px}
 .card{background:var(--cream);border:1px solid var(--line);border-top:4px solid var(--navy);padding:22px 20px;display:flex;flex-direction:column}
 .card p{margin:0 0 10px}
 .tag{color:var(--taupe);font-weight:600;font-size:14px}
@@ -152,3 +153,4 @@ input:hover,textarea:hover{border-color:var(--navy)}
 .band-photo img{display:block;width:100%;height:300px;object-fit:cover}
 @media (max-width:760px){.band-photo img{height:190px}}
 .person{margin:0 0 14px!important}
+@media (max-width:760px){.cards-4{grid-template-columns:1fr}}

@@ -2,8 +2,7 @@
 
 One source of text, two looks: build.py renders these blocks with the
 templates in templates/a and templates/b, so reviewers compare design,
-not wording. Personal names, emails and phone numbers are never stored
-here (tests/check.py enforces it).
+not wording.
 """
 
 ADDRESS = "8 S 130 Wehrli Road, Naperville, IL 60540"
@@ -40,7 +39,6 @@ EN = [
                 {"label": "Corporate worship", "text": "On the first Sunday of each month, both language groups meet together."},
                 {"label": "Where", "text": "8 S 130 Wehrli Road<br>Naperville, IL 60540"},
             ]},
-            {"t": "confirm", "text": "Which hall do the English and the Chinese meetings use now? The old pages disagree (Hall 1, Hall 2, or both)."},
             {"t": "prose", "h": "About the church", "p": [
                 "We are believers in Jesus Christ, the Son of God, who hold to the common Christian faith. "
                 "We desire to know our wonderful Lord, to live in His presence, and to walk worthily of His calling.",
@@ -49,14 +47,13 @@ EN = [
                 "Practically, we currently hold church meetings in English and Mandarin Chinese."],
              "cta": ("More about us", "about.html")},
             {"t": "cards", "h": "Ministries", "items": [
-                {"h": "Children’s Ministry", "tag": "Grades K-5",
+                {"h": "Children’s Ministry", "tag": "Nursery to Grade 5",
                  "p": "Learn about God through Bible-based character lessons and structured play.", "href": "children.html"},
                 {"h": "Youth Ministry", "tag": "Grades 6-12",
                  "p": "Get connected with young lovers of Jesus while worshipping Him and getting grounded in His Word.", "href": "youth.html"},
                 {"h": "Small Groups", "tag": "Adults and families",
                  "p": "Study and apply God’s Word with other believers in the home setting.", "href": "meetings.html#small-groups"},
             ]},
-            {"t": "confirm", "text": "The children’s age range: the home page says Grades K-5, the Children’s Service page says Pre-K to 5th grade. Which is right?"},
             {"t": "verse", "h": "Jesus’ prayer for all the believers",
              "text": "“That they all may be one; even as You, Father, are in Me and I in You, that they also may be in Us; "
                      "that the world may believe that You have sent Me.”", "ref": "John 17:21"},
@@ -66,6 +63,7 @@ EN = [
             "The Revelation verse moved here from the header of every page.",
             "“Sundays @ 10 AM” is now “Sundays at 10 AM”, and the address is written one way: 8 S 130 Wehrli Road, Naperville, IL 60540.",
             "The three ministry cards have the same size, the same text position and a link each (the old Children’s card had none).",
+            "The Children’s Ministry card now says Nursery to Grade 5, the same range as the Children page.",
             "The contact details in the footer and on the pages are the same as on the current site. The review asks the church whether four personal numbers should stay on every page.",
         ],
     },
@@ -82,13 +80,14 @@ EN = [
                 "and thus have no denomination. We hold to the Word of God as our unique standard of truth.",
                 "All brothers and sisters are active participants of the enjoyment of Christ and freely sing, pray and share in our meetings. "
                 "On Lord’s Day, we enjoy the Lord’s Table and a message on God’s Word shared by experienced brothers among us. "
-                "We hold weekly prayer meetings, sisters’ meetings, adult home meetings and youth meetings. Children’s service is provided on Lord’s Day. "
+                "We hold weekly prayer meetings, adult home meetings and youth meetings. Children’s service is provided on Lord’s Day. "
                 "We attend joint church conferences and trainings together with other churches in the Midwest area.",
                 "We began meeting as the Church in Naperville in 1994. We used this name because in the Bible, churches are distinguished by city alone. "
                 "We purchased our first meeting place, Hall 1, on 24 W 175 Hobson Road in 1995. By 2001, we had expanded and purchased our Hall 2 on "
-                "8 S 130 Wehrli Road, Naperville. We plan to build a larger meeting facility next to Hall 2 to accommodate the growing needs of multiple "
-                "language meetings, children’s meetings, youth meetings, and various activities in the church life."]},
-            {"t": "confirm", "text": "The Events page speaks of “our new meeting hall”, but this page still says a larger facility is only planned. Which wording is current?"},
+                "8 S 130 Wehrli Road, Naperville. Since then, a new and larger meeting hall has been built at 8 S 130 Wehrli Road to accommodate the growing "
+                "needs of multiple language meetings, children’s meetings, youth meetings, and various activities in the church life. "
+                "Since its grand opening, all of our meetings at church take place in this one hall."]},
+            {"t": "confirm", "text": "Has the grand opening of the new hall been held, and on what date? The date can be added to the last sentence above, and to Past events with photos."},
             {"t": "prose", "h": "How do I join this church?", "p": [
                 "In the New Testament, the only way to enter into the genuine fellowship of the Body of Christ, and thus to join the New Testament church, "
                 "is by believing in Jesus Christ and being born again with His divine life to become a member of the Body of Christ.",
@@ -100,28 +99,25 @@ EN = [
             "The page title is at the top, where it belongs (on phones it used to be after all the text).",
             "Headings and paragraphs start at the same left edge, and the verse has room above and below it.",
             "The hall address is written the same way as everywhere else on the site.",
+            "The history now ends with the new hall and its grand opening (the old page said it was only planned).",
+            "Sisters’ meetings are no longer listed among the weekly meetings.",
         ],
     },
     {
         "key": "meetings", "label": "Meetings",
         "title": "Meetings | The Church in Naperville",
-        "description": "Sunday worship at 10 AM, prayer meeting, sisters’ meeting and youth meeting. See how each meeting works and whom to contact.",
+        "description": "Sunday worship at 10 AM, prayer meeting, youth meeting and small groups. See how each meeting works and whom to contact.",
         "blocks": [
             {"t": "hero", "title": "Come worship the King!",
              "verse": {"text": "Make a joyful noise to Jehovah, all the earth. Serve Jehovah with rejoicing; Come before His presence with joyful singing.", "ref": "Psalms 100:1-2"}},
             {"t": "prose", "h": "Lord’s Day worship", "id": "worship", "p": [
                 "Worship begins at 10 AM with the Lord’s Table meeting. All participants are free to sing and offer praises and prayer in worship to our Lord, "
                 "as well as partake in communion. After singing, we enjoy a message on the living Word of God and its application to daily life."]},
-            {"t": "confirm", "text": "Where do the English and the Chinese meetings take place now?"},
             {"t": "prose", "h": "Prayer meeting", "id": "prayer", "p": [
                 "Our church prayer meetings are held each Tuesday. The prayer meeting for the first week of the month is our corporate prayer meeting, "
                 "with English and Chinese speaking coming together to pray. The third week’s prayer meeting is church-wide Chinese. "
                 "All prayer meetings are currently held on Zoom. Please contact Louis Gau for details."]},
             {"t": "confirm", "text": "What time does the Tuesday prayer meeting start, and can people come in person? (The Chinese page says 8 PM, at church or on Zoom.)"},
-            {"t": "prose", "h": "Sisters’ meeting", "id": "sisters", "p": [
-                "The sisters’ meeting via Zoom gives our sisters the opportunity to study God’s Word and special topics of interest while connecting "
-                "through sharing life experiences. Non-believers are welcome to attend. Please contact May Gau (<a href=\"mailto:jtgau@yahoo.com\">jtgau@yahoo.com</a>) for details."]},
-            {"t": "confirm", "text": "On which day and at what time do the English-speaking sisters meet? (The Chinese page says Thursday at 2 PM.)"},
             {"t": "prose", "h": "Youth meeting", "id": "youth", "p": [
                 "The burden of the youth program is to help young ones know God’s Word and connect with others who have a heart for Jesus. "
                 "The only way to “flee youthful lusts” from this world is to “pursue righteousness, faith, love, peace with those who call on the Lord "
@@ -134,6 +130,7 @@ EN = [
         "notes": [
             "The title and the Psalm verse show fully (a white block covered them on the old page).",
             "A Small Groups section was added, because the home page links to it and the old Meetings page said nothing about it.",
+            "The Sisters’ meeting section was removed.",
             "“Learn More” now says “More about youth meetings”.",
             "Contacts are exactly as on the old page, written as plain sentences.",
         ],
@@ -141,22 +138,22 @@ EN = [
     {
         "key": "children", "label": "Children",
         "title": "Children’s Service | The Church in Naperville",
-        "description": "Bible-based lessons and play for children during Sunday worship at the church in Naperville.",
+        "description": "Bible-based lessons and play for children, nursery to grade 5, during Sunday worship at the church in Naperville.",
         "blocks": [
             {"t": "hero", "title": "Children’s Service",
              "verse": {"text": "Train up a child in the way he should go; even when he is old he will not depart from it.", "ref": "Proverbs 22:6"}},
             {"t": "prose", "p": ["During each worship service our children will have time to deepen their relationship with Christ. They learn about God through Bible-based character lessons and structured play."]},
             {"t": "cards", "h": "Classes", "items": [
-                {"h": "Pre-K", "tag": "Sunday worship"},
-                {"h": "1st-2nd grade", "tag": "Sunday worship"},
-                {"h": "3rd-5th grade", "tag": "Sunday worship"},
+                {"h": "Nursery", "tag": "Sunday worship", "p": "Babies and toddlers"},
+                {"h": "Prep", "tag": "Sunday worship"},
+                {"h": "Grades K-2", "tag": "Sunday worship"},
+                {"h": "Grades 3-5", "tag": "Sunday worship"},
             ]},
-            {"t": "confirm", "text": "What is the youngest age the Children’s Service takes?"},
             {"t": "confirm", "text": "Photos of children: have the parents agreed in writing? Until then, this preview shows no photos."},
             {"t": "cta", "text": "Bringing children for the first time?", "actions": [("Contact us", "get-connected.html", "primary")]},
         ],
         "notes": [
-            "Three columns, each with one heading: Pre-K, 1st-2nd grade, 3rd-5th grade (stray spaces around the hyphens are gone).",
+            "The classes are now Nursery (babies and toddlers), Prep, Grades K-2 and Grades 3-5.",
             "This page is now in the menu as Children. On the old site, the menu item opened the Meetings page by mistake.",
             "The video that started by itself is not included. Visitors should start videos themselves.",
         ],
@@ -259,13 +256,13 @@ EN = [
              "actions": [("Get directions", DIRECTIONS, "primary")]},
             {"t": "address"},
             {"t": "map"},
-            {"t": "confirm", "text": "Which hall is used for which meeting? This page shows one address for everyone."},
         ],
         "notes": [
             "The address is written in normal size above the map, with a Get directions button.",
             "The ZIP code is 60540 everywhere (the old map link used 60565).",
             "The big empty space under the map is gone.",
             "The map label says the church name and the address.",
+            "One hall, one address: every meeting at church is held here.",
         ],
     },
 ]

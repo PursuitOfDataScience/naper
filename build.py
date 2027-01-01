@@ -28,7 +28,7 @@ OPTIONS = {
     "a": {"name": "Option A", "nick": "Classic",
           "blurb": "Keeps the church\u2019s navy and cream and its two fonts. One centered header, one clear menu."},
     "b": {"name": "Option B", "nick": "Modern",
-          "blurb": "A warmer, larger, friendlier look: teal and sand, a sticky menu, big cards."},
+          "blurb": "The church\u2019s navy, cream and logo in a larger, friendlier layout: a sticky menu, photo banners, big cards."},
 }
 
 STR = {

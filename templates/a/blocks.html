@@ -30,7 +30,7 @@
 {% elif b.t == "cards" %}
 <section class="wrap cards-section">
   {% if b.h %}<h2 class="center">{{ b.h }}</h2>{% endif %}
-  <div class="cards">
+  <div class="cards{% if b["items"]|length == 4 %} cards-4{% endif %}">
     {% for c in b["items"] %}
     <article class="card">
       <h3>{{ c.h }}</h3>
